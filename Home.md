@@ -4,4 +4,4 @@
 
 ## [설계](https://github.com/masinogns/ICLabWebProject/wiki/%EC%84%A4%EA%B3%84)
 
-## [mysql]()
+## [mysql](https://github.com/masinogns/ICLabWebProject/wiki/mysql)
