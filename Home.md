@@ -2,4 +2,4 @@
 
 ## [개요](https://github.com/masinogns/ICLabWebProject/wiki/%EA%B0%9C%EC%9A%94)
 
-## [설계](https://github.com/masinogns/ICLabWebProject/wiki/%EA%B0%9C%EC%9A%94)
+## [설계](https://github.com/masinogns/ICLabWebProject/wiki/%EC%84%A4%EA%B3%84)
