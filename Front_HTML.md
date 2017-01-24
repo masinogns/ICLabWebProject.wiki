@@ -214,7 +214,7 @@ label태그 : 무언가의 이름표다 라는 것을 좀 더 정확하게 표�
 커서가 움직이는 것을 확인할 수 있다.
 
 
-#### FORM : METHOD
+#### FORM : METHOD form_method.html
 
 form이하는 기능 : 사용자가 어떤 정보를 입력하고 제출하면 특정 서버 url로 전송하는 역할
 get방식과 post방식의 차이
@@ -225,8 +225,13 @@ post방식 : 정보를 감춰서 데이터를 전달할 때가 있다.
 속성 method를 이용하여 방식을 지정할 수 있다. default는 get이다.
 
 
-#### FORM : 파일 업로드
+#### FORM : 파일 업로드 form_file.html
 
+파일 업로드는 서버쪽에서 해야할 일이 많다
+파일 업로드 시 method는 post와 enctype은 꼭 써주어야한다.
+<form action="http://localhost/upload.php" method="post" enctype="multipart/form-data">
+      <input type="file">
+업로드한 파일을 제출하기위해서 input의 type을 submit으로 하나 추가해준다.
 
 
 ---
