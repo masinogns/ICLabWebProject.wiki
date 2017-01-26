@@ -29,7 +29,7 @@ document.write(tag)
 아이디, 패스워드 logic
 alert(); : 경고창
 location.reload(); : 새로고침
-{{{#!plain
+
 var id = "rlgnsqor";
 var pw = "rlgnsqor";
 
@@ -49,4 +49,6 @@ if (id == user_id) {
   alert("Id is not correct");
   location.reload();
 }
-}}}
+
+
+[[파일업로드]]
