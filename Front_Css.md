@@ -16,14 +16,7 @@ Bootstrap 구조
 > │   ├── bootstrap-theme.css.map
 > │   └── bootstrap-theme.min.css
 > ├── js/
-> │   ├── bootstrap.js
-> │   └── bootstrap.min.js
-> └── fonts/
->     ├── glyphicons-halflings-regular.eot
->     ├── glyphicons-halflings-regular.svg
->     ├── glyphicons-halflings-regular.ttf
->     ├── glyphicons-halflings-regular.woff
->     └── glyphicons-halflings-regular.woff2
+> ....
 
 bootstrap.css와 bootstrap.min.css가 세트로 있다.
 bootstrap.css는 소스를 파악할 수 있고 bootstrap.min.css는 실질적으로 적용할 때 사용이 된다.
@@ -48,10 +41,62 @@ CDN을 통해서 링크를 할 때 링크를 거는 순서
 
 ---
 
-div class="container" : 양 옆에 패딩을 주고 가운데로 정렬시킨다.
-div class="container-fluid" : 고정된 width에 따르고 전체를 다 쓴다.
+div class="container" : fixed width
+div class="container-fluid" : full width
 
 
-Bootstrap Grid
-![](https://firebasestorage.googleapis.com/v0/b/testfirebase-85fba.appspot.com/o/bootstrapGrids.PNG?alt=media&token=86591fac-4cf0-45a6-9a97-eb1736acdfbb)
+[Bootstrap Grid](http://www.w3schools.com/bootstrap/bootstrap_grid_basic.asp)
 
+![w3school](https://firebasestorage.googleapis.com/v0/b/testfirebase-85fba.appspot.com/o/bootstrapGrids.PNG?alt=media&token=86591fac-4cf0-45a6-9a97-eb1736acdfbb)
+
+gird classes (#에 들어갈 수 있다.)
+- xs (for phones)
+- sm (for tablets)
+- md (for desktops)
+- lg (for larger desktops)
+
+예제를 보면 다음과 같다.
+> <div class="row">
+>   <div class="col-#-*"></div>
+> </div>
+> <div class="row">
+>   <div class="col-#-*"></div>
+>   <div class="col-#-*"></div>
+>   <div class="col-#-*"></div>
+> </div>
+> <div class="row">
+>   ...
+> </div>
+
+
+먼저 div class="row"로 생성한 다음 하위에서 div class="col-#-*을 해준다.
+이 대 *은 숫자가 들어갈 것이고 숫자는 위의 이미지에서 참고한다.
+하나의 블럭을 총 12개의 열로 나눌 수 있고 12개의 열에 맞게 숫자를 넣어주면 될 것이다.
+
+---
+
+[글자에 관한 태그들 부트스트랩 효과 사용](http://www.w3schools.com/bootstrap/bootstrap_typography.asp)
+- <samall> : <h1>h1 heading <small>secondary text</small></h1>
+- <mark> : <p>Use the mark element to <mark>highlight</mark> text.</p>
+- <abbr>
+- <blockquote>
+- <dl> : 멤버의 약력 사용에 활용할 수 있다.
+- <code>
+- <kdb>
+
+---
+
+[테이블에 관한 부트스트랩 효과](http://www.w3schools.com/bootstrap/bootstrap_tables.asp)
+
+**Tip:** 약력이나 프로젝트에 사용될 수 있다.
+
+---
+
+[Form에 관한 부트스트랩 효과](http://www.w3schools.com/bootstrap/bootstrap_forms.asp)
+Form을 볼 때 w3school목록에 Input과 관련된 목록들도 함께 보면서 회원가입과 로그인을 구현하면 된다.
+
+3가지 타입을 제공한다.
+
+- Vertical form (this is default) **Tip** : 회원가입과 로그인 시 이것을 사용할 수 있다.
+- Horizontal form
+- Inline form
