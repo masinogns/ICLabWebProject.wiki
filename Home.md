@@ -10,7 +10,7 @@
 ## 프론트엔드
 - [HTML](https://github.com/masinogns/ICLabWebProject/wiki/Front_HTML)
 - [CSS](https://github.com/masinogns/ICLabWebProject/wiki/Front_Css)
-- [javascript]()
+- [javascript](https://github.com/masinogns/ICLabWebProject/wiki/Front_Javascript)
 
 ## 백엔드
 - [JSP]()
