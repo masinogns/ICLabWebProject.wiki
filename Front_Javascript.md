@@ -18,9 +18,9 @@ HTML, CSS로만 작성된 문서는 정지해 있는 문서로만 보인다.
 ex) 1행 3열짜리 테이블 만드는 태그
 var tag = "<_table border='1'>";
 tag+="<_tr>";
-tag+="<td>1</td><td>2</td><td>3</td>";
-tag+="</tr>";
-tag+="</table>";
+tag+="<_td>1</td><_td>2</td><_td>3</td>";
+tag+="<_/tr>";
+tag+="<_/table>";
 document.write(tag)
 
 확인 취소창 : confirm("message");
