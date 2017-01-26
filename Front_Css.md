@@ -46,4 +46,7 @@ CDN을 통해서 링크를 할 때 링크를 거는 순서
 > <!-- 합쳐지고 최소화된 최신 자바스크립트 -->
 > <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 
+---
 
+div class="container" : 고정된 width에 따른다.
+div class="container-fluid" : 반응형에 따라 달라진다.
