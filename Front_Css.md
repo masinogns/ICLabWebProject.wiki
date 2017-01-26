@@ -7,16 +7,16 @@ Bootstrap
 
 Bootstrap 구조
 
-> bootstrap/
-> ├── css/
-> │   ├── bootstrap.css
-> │   ├── bootstrap.css.map
-> │   ├── bootstrap.min.css
-> │   ├── bootstrap-theme.css
-> │   ├── bootstrap-theme.css.map
-> │   └── bootstrap-theme.min.css
-> ├── js/
-> ....
+boots> > trap/
+├── css/
+│   ├── bootstrap.css
+│   ├── bootstrap.css.map
+│   ├── bootstrap.min.css
+│   ├── bootstrap-theme.css
+│   ├── bootstrap-theme.css.map
+│   └── bootstrap-theme.min.css
+├── js/
+....
 
 bootstrap.css와 bootstrap.min.css가 세트로 있다.
 bootstrap.css는 소스를 파악할 수 있고 bootstrap.min.css는 실질적으로 적용할 때 사용이 된다.
