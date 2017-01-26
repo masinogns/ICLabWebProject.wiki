@@ -9,13 +9,20 @@ Bootstrap 구조
 
 bootstrap/
 
-├── css/
+├── css
+
 │   ├── bootstrap.css
+
 │   ├── bootstrap.css.map
+
 │   ├── bootstrap.min.css
+
 │   ├── bootstrap-theme.css
+
 │   ├── bootstrap-theme.css.map
+
 │   └── bootstrap-theme.min.css
+
 ├── js/
 ....
 
