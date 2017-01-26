@@ -48,5 +48,10 @@ CDN을 통해서 링크를 할 때 링크를 거는 순서
 
 ---
 
-div class="container" : 고정된 width에 따른다.
-div class="container-fluid" : 반응형에 따라 달라진다.
+div class="container" : 양 옆에 패딩을 주고 가운데로 정렬시킨다.
+div class="container-fluid" : 고정된 width에 따르고 전체를 다 쓴다.
+
+
+Bootstrap Grid
+![](https://firebasestorage.googleapis.com/v0/b/testfirebase-85fba.appspot.com/o/bootstrapGrids.PNG?alt=media&token=86591fac-4cf0-45a6-9a97-eb1736acdfbb)
+
