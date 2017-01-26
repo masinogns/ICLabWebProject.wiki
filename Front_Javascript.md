@@ -30,8 +30,8 @@ document.write(tag)
 alert(); : 경고창
 location.reload(); : 새로고침
 
-`var id = "rlgnsqor";`
-`var pw = "rlgnsqor";`
+```var id = "rlgnsqor";```
+```var pw = "rlgnsqor";```
 
 `var user_id = prompt("your id?");`
 `var user_pw = prompt("your pw?");`
