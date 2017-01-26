@@ -16,8 +16,8 @@ HTML, CSS로만 작성된 문서는 정지해 있는 문서로만 보인다.
 
 자바스크르립트에 태그를 저장해서 출력시킬 수 있다.
 ex) 1행 3열짜리 테이블 만드는 태그
-var tag = "<table border='1'>";
-tag+="<tr>";
+var tag = "<_table border='1'>";
+tag+="<_tr>";
 tag+="<td>1</td><td>2</td><td>3</td>";
 tag+="</tr>";
 tag+="</table>";
