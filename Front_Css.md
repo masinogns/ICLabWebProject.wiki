@@ -1,5 +1,7 @@
 HTML은 단독으로 사용될 수 있지만 CSS는 HTML이 없으면 단독으로 사용될 수 없다.
 
+CSS style태그 안에서 CSS 문법을 사용할 수 있다.
+
 Bootstrap
 반응형 프로젝트, 모바일 중심의 프로젝트를 개발하기 위한 HTML, CSS, Javascript 프레임워크이다.
 
