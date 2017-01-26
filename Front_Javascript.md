@@ -53,3 +53,27 @@ if (id == user_id) {
   location.reload();
 }
 ```
+
+입력받은 url로 이동
+
+```javascript
+var url = prompt();
+if(url) location.href = "http://"+url;
+```
+
+반복문을 이용한 font color 지정
+
+```javascript
+var i = 20;
+
+while (i>=10) {
+  if (i%2==0) {
+    document.write("<font color='blue'>"+i+"</font>", "<br>");
+  }else {
+    document.write("<font color='red'>"+i+"</font>", "<br>");
+  }
+
+  i--;
+}
+```
+
