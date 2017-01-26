@@ -77,3 +77,38 @@ while (i>=10) {
 }
 ```
 
+---
+
+## 객체
+- 내장 객체 : 브라우저의 자바스크립트 엔진에 내장된 객체
+- BOM(browser object model) : 브라우저에 포함된 객체
+- DOM(document object model) : html의 모든 요소들을 문서 객체로 선택하여 바꿀 수 있다.
+
+
+#### 내장 객체
+
+1. 날짜 정보 객체  - 내장 객체 중 유일하게 반드시 생성자 필요.
+(어딘가에는 사용할 수 있을 듯 싶다.)
+
+```javascript
+var t = new Date()
+var nowMonth = t.getMonth()
+var nowDate = t.getDate()
+var nowDay = t.getDay()
+
+document.write("current Month is "+(nowMonth+1)+"<br>")
+document.write("current Date is "+nowDate+"<br>")
+document.write("current Day is "+nowDay+"<br>")
+```
+
+2. 숫자 객체, 그 중 난수 발생
+ex) 0~30까지 정수로 난수를 발생시킨다. 이 때 x에 들어간 값만큼 더한 난수 발생 10~40.
+
+```javascript
+var x = 10
+document.write(Math.floor(Math.random()*31)+x)
+```
+
+**Tip:** 난수로 가위, 바위, 보 게임을 만들 수도 있다.
+
+3. 배열 객체
