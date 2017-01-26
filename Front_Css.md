@@ -8,9 +8,7 @@ Bootstrap
 Bootstrap 구조
 
 bootstrap/
-
 ├── css
-
 │   ├── bootstrap.css
 
 │   ├── bootstrap.css.map
