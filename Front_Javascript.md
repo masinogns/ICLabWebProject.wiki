@@ -30,7 +30,7 @@ document.write(tag)
 alert(); : 경고창
 location.reload(); : 새로고침
 
-'
+`
 var id = "rlgnsqor";
 var pw = "rlgnsqor";
 
@@ -50,4 +50,4 @@ if (id == user_id) {
   alert("Id is not correct");
   location.reload();
 }
-'
+`
