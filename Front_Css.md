@@ -7,7 +7,8 @@ Bootstrap
 
 Bootstrap 구조
 
-boots> > trap/
+bootstrap/
+
 ├── css/
 │   ├── bootstrap.css
 │   ├── bootstrap.css.map
