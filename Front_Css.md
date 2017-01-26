@@ -64,18 +64,18 @@ gird classes (#에 들어갈 수 있다.)
 - lg (for larger desktops)
 
 예제를 보면 다음과 같다.
-`
-<div class="row">
-  <div class="col-#-*"></div>
-</div>
-<div class="row">
-  <div class="col-#-*"></div>
-  <div class="col-#-*"></div>
-  <div class="col-#-*"></div>
-</div>
- <div class="row">
-   ...
- </div>`
+
+`<div class="row">`
+  `<div class="col-#-*"></div>`
+`</div>`
+`<div class="row">`
+  `<div class="col-#-*"></div>`
+  `<div class="col-#-*"></div>`
+  `<div class="col-#-*"></div>`
+`</div>`
+ `<div class="row">`
+   `...`
+ `</div>`
 
 
 먼저 div class="row"로 생성한 다음 하위에서 div class="col-#-*을 해준다.
