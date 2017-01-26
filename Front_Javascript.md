@@ -16,12 +16,14 @@ HTML, CSS로만 작성된 문서는 정지해 있는 문서로만 보인다.
 
 자바스크르립트에 태그를 저장해서 출력시킬 수 있다.
 ex) 1행 3열짜리 테이블 만드는 태그
+```javascript
 var tag = "<_table border='1'>";
 tag+="<_tr>";
 tag+="<_td>1</td><_td>2</td><_td>3</td>";
 tag+="<_/tr>";
 tag+="<_/table>";
 document.write(tag)
+```
 
 확인 취소창 : confirm("message");
 확인일 때는 true, 취소일 때는 false를 반환한다.
