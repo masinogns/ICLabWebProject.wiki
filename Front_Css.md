@@ -36,16 +36,16 @@ bootstrap.css는 소스를 파악할 수 있고 bootstrap.min.css는 실질적�
 
 CDN을 통해서 링크를 할 때 링크를 거는 순서
 
-> <!-- 부트스트랩과 관련된 CSS 파일을 링크해주어야 한다. 합쳐지고 최소화된 최신 CSS -->
-> <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css">
+<!-- 부트스트랩과 관련된 CSS 파일을 링크해주어야 한다. 합쳐지고 최소화된 최신 CSS -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css">
 
 부트스트랩은 jquery를 사용하기 때문에 jquery라이브러리를 먼저 링크를 걸어주고 
 그 다음에 자바스크립트와 관련된 라이브러리를 링크시켜준다.
-> <!-- 부가적인 테마 -->
-> <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap-theme.min.css">
+<!-- 부가적인 테마 -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap-theme.min.css">
 
-> <!-- 합쳐지고 최소화된 최신 자바스크립트 -->
-> <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+<!-- 합쳐지고 최소화된 최신 자바스크립트 -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 
 ---
 
@@ -64,17 +64,17 @@ gird classes (#에 들어갈 수 있다.)
 - lg (for larger desktops)
 
 예제를 보면 다음과 같다.
-> <div class="row">
->   <div class="col-#-*"></div>
-> </div>
-> <div class="row">
->   <div class="col-#-*"></div>
->   <div class="col-#-*"></div>
->   <div class="col-#-*"></div>
-> </div>
-> <div class="row">
->   ...
-> </div>
+<div class="row">
+  <div class="col-#-*"></div>
+</div>
+<div class="row">
+  <div class="col-#-*"></div>
+  <div class="col-#-*"></div>
+  <div class="col-#-*"></div>
+</div>
+ <div class="row">
+   ...
+ </div>
 
 
 먼저 div class="row"로 생성한 다음 하위에서 div class="col-#-*을 해준다.
