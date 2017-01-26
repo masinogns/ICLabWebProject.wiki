@@ -85,13 +85,13 @@ gird classes (#에 들어갈 수 있다.)
 ---
 
 [글자에 관한 태그들 부트스트랩 효과 사용](http://www.w3schools.com/bootstrap/bootstrap_typography.asp)
-- <samall> : <h1>h1 heading <small>secondary text</small></h1>
-- <mark> : <p>Use the mark element to <mark>highlight</mark> text.</p>
-- <abbr>
-- <blockquote>
-- <dl> : 멤버의 약력 사용에 활용할 수 있다.
-- <code>
-- <kdb>
+- samall : <h1>h1 heading <small>secondary text</small></h1>
+- mark : <p>Use the mark element to <mark>highlight</mark> text.</p>
+- abbr
+- blockquote
+- dl : 멤버의 약력 사용에 활용할 수 있다.
+- code
+- kdb
 
 ---
 
