@@ -30,25 +30,23 @@ document.write(tag)
 alert(); : 경고창
 location.reload(); : 새로고침
 
-<code>
-var id = "rlgnsqor";
-var pw = "rlgnsqor";
+`var id = "rlgnsqor";`
+`var pw = "rlgnsqor";`
 
-var user_id = prompt("your id?");
-var user_pw = prompt("your pw?");
+`var user_id = prompt("your id?");`
+`var user_pw = prompt("your pw?");`
 
-if (id == user_id) {
+`if (id == user_id) {`
 
-  if (pw == user_pw) {
-    document.write(user_id+", welcome to my homepage");
-  }else {
-    alert("pw is not correct");
-    location.reload();
-  }
-}else {
+  `if (pw == user_pw) {`
+    `document.write(user_id+", welcome to my homepage");`
+  `}else {`
+    `alert("pw is not correct");`
+    `location.reload();`
+  `}`
+`}else {`
 
-  alert("Id is not correct");
-  location.reload();
-}
+  `alert("Id is not correct");`
+  `location.reload();`
+`}`
 
-</code>
