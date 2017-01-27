@@ -78,6 +78,7 @@ while (i>=10) {
 ```
 
 ---
+---
 
 ## 객체
 - 내장 객체 : 브라우저의 자바스크립트 엔진에 내장된 객체
@@ -226,6 +227,8 @@ JavaScriptCore : Object, Array, Function...
 - 자바스크립트를 통해서 객체를 제어할 수 있다.
 - ex)  현재 동작중인 웹 브라우저 버전 명, 현재 웹에서 다른 url로 이동하거나
 
+---
+
 #### 전역 객체 Window
 
 앞에 하나는 윈도우 객체가 없고 다른 하는  있다.
@@ -269,6 +272,7 @@ if(prompt('id?')==='rlgnsqor'){
 }
 ```
 
+---
 
 #### Location 객체
 
@@ -295,6 +299,7 @@ location.href = 'http://www.naver.com';
 location.reload();
 ```
 
+---
 
 #### Navigatior 객체
 
@@ -321,6 +326,7 @@ Navigator 객체를 이용해서 브라우저 호환성을 위해서 주로 사�
 
 즉, Navigator 객체는 크로스 브라우징과 관련되어 있고 이 크로스 브라우징 문제를 해결할 수 있는 객체인 것 같다.
 
+---
 
 #### 창 제어
 
@@ -341,6 +347,7 @@ window.open('*.html', '_blank'); // 새로운 창을 연다.
 
 - 보안
 
+---
 ---
 
 ## DOM
@@ -485,3 +492,22 @@ HTML 문서는 태그로 이루어져 있고 브라우저는 이 문서를 해�
 ---
 
 #### Jquery
+
+라이브러리 : 자주 사용하는 로직을 재사용할 수 있도록 고안된 소프트웨어
+DOM을 이용하면 10줄이 되는 것을 라이브러리를 이용하면 1, 2줄
+즉, 같은 일을 훨씬 적은 수로 가독성이나 유지보수를 향상시킬 수 있다.
+
+기본 사용법
+- CDN을 이용한 소스로 jqery 로딩.
+  - <script src="https://code.jquery.com/jquery-2.2.1.js"></script>
+- 기본 jqery 작성
+  - $('body').prepend('<h1>Hello world</h1>');
+    - $('body') : body 태그를 선택해라.
+    - .prepend(~~); : body 태그 뒤에 prepend한 것을 끼워넣어라.
+
+---
+
+#### Jquery로 제어 대상 찾기
+
+
+
