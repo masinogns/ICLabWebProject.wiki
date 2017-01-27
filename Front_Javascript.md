@@ -119,8 +119,9 @@ document.write(Math.floor(Math.random()*31)+x)
 생활코딩 JavaScript For Web Browser
 
 HTML에서 JavaScript 로드 방법
-- inline
-  ```javascript
+
+- inline : 태그에 연관된 스크립트가 분명하게 드러난다. (단점: 정보와 제어 짬뽕.)
+  ```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -129,8 +130,8 @@ HTML에서 JavaScript 로드 방법
 </html>
 ```
 
-- script 태그
-  ```javascript
+- script 태그 : HTML 문법이다.
+  ```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -145,8 +146,10 @@ HTML에서 JavaScript 로드 방법
 </html>
 ```
 
-- 외부 *.js 파일로 분리
-  ```javascript
+- 외부 *.js 파일로 분리 : 엄격하게 정보와 제어를 분리
+  - 하나의 js파일로 여러 개의 html 파일을 사용할 수 있다.
+  - 유지 보수가 용이하다.
+  ```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -154,9 +157,63 @@ HTML에서 JavaScript 로드 방법
     <script type="text/javascript" src="script2.js"></script>
 </body>
 </html>
-
+```
+  ```javascript
 var hw = document.getElementById('hw');
 hw.addEventListener('click', function(){
     alert('Hello world');
 })
 ```
+
+- 스크립트 태그 위치에 따라 오류가 날수도 있다.
+  ```html
+<!DOCTYPE html>
+<html>
+<head>
+// head에 script 태그를 했을 때 웹 브라우저가 스크립트 태그를 먼저 읽기 때문에
+// id = hw를 읽기 전이기 때문에 null 오류를 발생시킨다.
+// 그러나 window.onload를 사용하게 되면 오류는 발생하지 않는다.
+    <script src="script2.js"></script>
+</head>
+<body>
+    <input type="button" id="hw" value="Hello world" />
+</body>
+</html>
+```
+```javascript
+window.onload = function(){
+    var hw = document.getElementById('hw');
+    hw.addEventListener('click', function(){
+        alert('Hello world');
+    })
+}
+```
+window.onload = function()
+window.onload는 현재 이 웹페이지에 있는 모든 코드가 다 읽히고 웹 브라우저는 윈도우 객체의 onload라는 메소드를 호출하기로 약속되어있다.
+
+  - 스크립트 태그의 위치에 따른 성능
+    - head : *.js를 다운받기 전까지 html 문법 해석을 안한다. 그래서 느리다.
+    - body : 모든 html 문법을 해석하고 *.js를 해석하기 때문에 웹페이지가 뜨고 하는것이기 때문에 빠르다.
+
+---
+
+Object Model : 자바스트립트를 이용하여 웹 브라우저를 제어할 수 있게 하는 객체이다.
+웹브라우저의 구성요소들은 하나하나가 객체화되어 있다. 
+자바스크립트로 이 객체를 제어해서 웹브라우저를 제어할 수 있게 된다. 
+이 객체를 Object Model이라고 한다.
+
+객체를 제어하는 방법
+웹 브라우저에 랜더링이 끝난 이미지를 변경하려면?
+브라우저가 이미 가지고 있는 img 태그에 해당하는 객체를 찾아내야한다.
+document.getElementsByTagName : 태그 네임을 이용해서 모든 엘리먼트를 가져온다. 리턴 시 배열을 이용
+엘리먼트를 이용해서 img를 동적으로 변경시킬 수 있다.
+```javascript
+var imgs = document.getElementsBytTagName('img');
+imgs[0].style.width='300px'; //이미지의 크기의 폭이 300px만큼 커졌다.
+```
+
+widow 객체 : 전역객체, window or frame을 제어하기 위한 객체
+
+DOM : document의 태그들을 제어할 수 있게 한다.
+BOM : 브라우저 자체를 제어한다. 현재 이 웹브라우저가 표시하고 있는 페이지 리로드 or 경고창 ...등을 제어할 수 있다.
+JavaScriptCore : Object, Array, Function...
