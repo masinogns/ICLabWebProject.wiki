@@ -509,5 +509,136 @@ DOM을 이용하면 10줄이 되는 것을 라이브러리를 이용하면 1, 2�
 
 #### Jquery로 제어 대상 찾기
 
+jQuery의 기본 문법은 단순하고 강력하다.
 
+**$('li').css('color', 'red');**
+- $ : jQuery function
+- $('#') : #에 Css 선택자가 들어온다. 조회하려고 하는 엘리먼트들을 선택할 수 있는 선택자
+- $('#'). : .은 jQuery function에서 리턴된 결과가 jQuery 객체이다.
+- $('#').css : jQuery 객체에 css method를 실행하는 결과가 나온다.
 
+jQuery와 DOM의 차이점을 보여주는 소스코드. 실행해보길 바람. 출처 : 생활코딩
+
+DOM이 jQuery에서의 변함
+- li 태그 --> $('li') : 태그명
+- class 선택자 --> $('.active') : 클래스명
+- id 선택자 --> $('$active') : id명
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+    #demo{width:200px;float: left; margin-top:120px;}
+    #execute{float: left; margin:0; font-size:0.9em;}
+    #execute{padding-left: 5px}
+    #execute li{list-style: none}
+    #execute pre{border:1px solid gray; padding:10px;}
+    </style>
+</head>
+<body>
+<ul id="demo">
+    <li class="active">HTML</li>
+    <li id="active">CSS</li>
+    <li class="active">JavaScript</li>
+</ul>
+<ul id="execute">
+    <li>
+        <pre>
+var lis = document.getElementsByTagName('li');
+for(var i=0; i&lt;lis.length; i++){
+    lis[i].style.color='red';   
+</pre>
+        <pre>
+$('li').css('color', 'red')     </pre>
+        <input type="button" value="execute" onclick="$('li').css('color', 'red')" />
+    </li>
+    <li>
+        <pre>
+var lis = document.getElementsByClassName('active');
+for(var i=0; i &lt; lis.length; i++){
+    lis[i].style.color='red';   
+}</pre>
+        <pre>
+$('.active').css('color', 'red')</pre>
+        <input type="button" value="execute" onclick="$('.active').css('color', 'red')" />
+    </li>
+    <li>
+        <pre>
+var li = document.getElementById('active');
+li.style.color='red';
+li.style.textDecoration='underline';</pre>
+        <pre>
+$('$active').css('color', 'red').css('textDecoration', 'underline');
+        </pre>
+        <input type="button" value="execute" onclick="$('#active').css('color', 'red').css('textDecoration', 'underline')" />
+    </li>
+</ul>
+<script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+</body>
+</html>
+```
+
+---
+
+#### HTMLElement
+
+document.getElementById : 리턴 데이터 타입은 HTMLLIELement
+document.getElementsByTagName : 리턴 데이터 타입은 HTMLCollection
+즉 실행결과가 하나인 경우 HTMLLIELement, 복수인 경우 HTMLCollection을 리턴하고 있다. 
+
+DOM 트리 (한 번 찾아서 보아야 할 듯)
+모든 엘리먼트는 HTMLElement의 자식이다. 따라서 HTMLElement의 프로퍼티를 똑같이 가지고 있다. 
+동시에 엘리먼트의 성격에 따라서 자신만의 프로퍼티를 가지고 있는데 이것은 엘리먼트의 성격에 따라서 달라진다. 
+HTMLElement는 Element의 자식이고 Element는 Node의 자식이다. Node는 Object의 자식이다. 
+이러한 관계를 DOM Tree라고 한다.
+이러한 관계를 이해하지 못하면 필요한 API를 찾아내는 것이 어렵거나 몹시 혼란스러울 것이다. 
+다행인 것은 jQuery와 같은 라이브러리를 이용한다면 이러한 관계를 몰라도 된다. 
+혹시 이해가 안된다고 너무 상심하지 말자.
+
+#### HTMLCollection
+
+HTMLCollection은 리턴 결과가 복수인 경우에 사용하게 되는 객체다. 
+유사배열로 배열과 비슷한 사용방법을 가지고 있지만 배열은 아니다. 
+
+---
+
+#### jQuery 객체
+
+jQuery 객체는 jQuery 함수를 리턴한 결과 값을 이용해서 선택한 엘리먼트들에 대해서 처리할 작업을 프로퍼티로 가지고 있는 객체다.
+예를 들어 설명하자면, var li = $('li');
+- var li 이 부분에 jQuery 함수가 리턴한 객체가 담긴다.
+- $('#') 이 모양이 jQuery 함수이다.
+
+li.css('text-decoration', 'underline'); : 어떤 옵션 값을 설정하기
+li.css('text-decoration'); : 가져오기 .(. 이게 무슨 말인지는 모르겠다.)
+li.css('text-decoration', 'underline').css('color', 'red'); : chaing
+
+조회 결과
+
+한가지 주의할 것은 li[i]의 값은 해당 엘리먼트에 대한 jQuery 객체가 아니라 DOM 객체라는 것이다. 따라서 jQuery의 기능을 이용해서 이 객체를 제어하려면 jQuery 함수를 이용해야 한다. 
+
+```html
+<ul>
+    <li>html</li>
+    <li>css</li>
+    <li>JavaScript</li>
+</ul>
+<script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script>
+    console.log($('li').length);
+    console.log($('li')[0]);
+    var li = $('li');
+    for(var i=0; i<li.length; i++){
+        console.log(li[i]);
+    }
+</script>
+```
+이 소스에서  console.log(li[i]); 이 부분을 주의해야 한다.
+위의 주의 부분을 $(li[i]).css('color', 'red'); 이렇게 바꾸어줘야 한다.
+li[0].constructor 의 결과를 보면 HTMLLiElement라고 DOM 객체(Element 객체)로 반환된다.
+DOM 객체를 jQuery 객체로 바꾸어 주어야 하고 바꾸는 방법은 위와 같다.
+
+.map()
+
+jQuery 객체 API
