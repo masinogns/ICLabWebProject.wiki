@@ -3,7 +3,7 @@
 ## [개요](https://github.com/masinogns/ICLabWebProject/wiki/%EA%B0%9C%EC%9A%94)
 
 ## 설계
-- [UI 설계](https://github.com/masinogns/ICLabWebProject/wiki/UI_%EC%84%A4%EA%B3%84)
+- [UI 설계](https://github.com/masinogns/ICLabWebProject/wiki/설계_UI)
 - [DB 설계]()
 - [기능 설계]()
 
