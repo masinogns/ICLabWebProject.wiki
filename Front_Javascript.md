@@ -112,3 +112,51 @@ document.write(Math.floor(Math.random()*31)+x)
 **Tip:** 난수로 가위, 바위, 보 게임을 만들 수도 있다.
 
 3. 배열 객체
+
+---
+---
+
+생활코딩 JavaScript For Web Browser
+
+HTML에서 JavaScript 로드 방법
+- inline
+  ```javascript
+<!DOCTYPE html>
+<html>
+<body>
+    <input type="button" onclick="alert('Hello world')" value="Hello world" />
+</body>
+</html>
+```
+
+- script 태그
+  ```javascript
+<!DOCTYPE html>
+<html>
+<body>
+    <input type="button" id="hw" value="Hello world" />
+    <script type="text/javascript">
+        var hw = document.getElementById('hw');
+        hw.addEventListener('click', function(){
+            alert('Hello world');
+        })
+    </script>
+</body>
+</html>
+```
+
+- 외부 *.js 파일로 분리
+  ```javascript
+<!DOCTYPE html>
+<html>
+<body>
+    <input type="button" id="hw" value="Hello world" />
+    <script type="text/javascript" src="script2.js"></script>
+</body>
+</html>
+
+var hw = document.getElementById('hw');
+hw.addEventListener('click', function(){
+    alert('Hello world');
+})
+```
