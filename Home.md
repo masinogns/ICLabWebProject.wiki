@@ -5,13 +5,15 @@
 ## 설계
 - [UI 설계](https://github.com/masinogns/ICLabWebProject/wiki/UI_%EC%84%A4%EA%B3%84)
 - [DB 설계]()
-  - [Mysql](https://github.com/masinogns/ICLabWebProject/wiki/DB_Mysql)
+- [기능 설계]()
 
-## 프론트엔드
+
+---
+
+## 강의 노트
 - [HTML](https://github.com/masinogns/ICLabWebProject/wiki/Front_HTML)
 - [CSS](https://github.com/masinogns/ICLabWebProject/wiki/Front_Css)
 - [javascript](https://github.com/masinogns/ICLabWebProject/wiki/Front_Javascript)
-
-## 백엔드
+- [Mysql](https://github.com/masinogns/ICLabWebProject/wiki/DB_Mysql)
 - [JSP]()
 - [Spring]()
