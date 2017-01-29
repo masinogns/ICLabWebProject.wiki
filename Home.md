@@ -11,6 +11,7 @@
 ---
 
 ## 강의 노트
+- [[DB 설계]]
 - [HTML](https://github.com/masinogns/ICLabWebProject/wiki/Front_HTML)
 - [CSS](https://github.com/masinogns/ICLabWebProject/wiki/Front_Css)
 - [javascript](https://github.com/masinogns/ICLabWebProject/wiki/Front_Javascript)
