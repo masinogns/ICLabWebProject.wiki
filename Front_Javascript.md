@@ -642,3 +642,118 @@ DOM 객체를 jQuery 객체로 바꾸어 주어야 하고 바꾸는 방법은 �
 .map()
 
 jQuery 객체 API
+
+---
+
+## HTMLLIElement
+
+Element
+- | HTMLElement
+  - | HTMLLIElement
+- | XMLElemnt
+- | SVGElement ...
+
+Element와 HTMLElement를 구분하나?
+DOM은 HTML만을 위한 것이 아니라 마크업 언어를 제어하기위한 규격이 DOM이기 때문에
+DOM 표준은 HTML, XML, SVG, XUL ... 많은 마크업 언어를 프로그래밍적으로 제어하기 위한 표준이기 때문에
+그 각각의 언어들은 엘리먼트들을 가지고있고 엘리먼트를 가지고 제어할 수 잇는 기능들이 정의되어있다.
+HTMLElement는 HTML이라는 특정한 언어가 가져야할 기능들을 정의해 놓은 것이다.
+대표적인 것이 style이다.
+
+주요기능
+
+- 식별자
+문서내에서 특정한 엘리먼트를 식별하기 위한 용도로 사용되는 API
+
+- Element.classList
+- Element.className
+- Element.id
+- Element.tagName
+
+조회
+엘리먼트의 하위 엘리먼트를 조회하는 API
+
+- Element.getElementsByClassName
+- Element.getElementsByTagName
+- Element.querySelector
+- Element.querySelectorAll
+
+속성
+엘리먼트의 속성을 알아내고 변경하는 API
+
+- Element.getAttribute(name)
+- Element.setAttribute(name, value)
+- Element.hasAttribute(name);
+- Element.removeAttribute(name);
+
+
+jQuery 속성 제어 API
+jQuery는 적은 코드로 같은 기능을 하기 위한 목표, 격식보다는 실용성을 추구함.
+
+jQuery에서는 Element API의 HTMLElement를 하는 기능들을 어떻게 제어하는가를 알아본다.
+jQuery 객체의 메소드 중 setAttribute, getAttribute에 대응되는 메소드는 attr이다. 
+또한 removeAttribute에 대응되는 메소드로는 removeAttr이 있다. 
+
+DOM과 마찬가지로 jQuery도 속성(attribute)과 프로퍼티를 구분한다. 속성은 attr, 프로퍼티는 prop 메소드를 사용한다.
+```javascript
+<a id="t1" href="./demo.html">opentutorials</a>
+
+<script>
+var t1 = $('#t1');
+console.log(t1.attr('href')); // ./demo.html
+console.log(t1.prop('href')); // http://localhost/jQuert~~~/demo.html
+```
+
+jQuery를 이용하면 프로퍼티의 이름으로 어떤 것을 사용하건 올바른 것으로 교정해준다. 
+set, get 이렇게 나뉘어 지지않고 하나로 통합되어있다.
+이런 것이 라이브러리를 사용하는 의의라고 할수 있겠다.
+
+jQuery 조회 범위 제한
+```javascript
+<li class = "marked">
+<li id= "active">
+  <ul>
+    <li class="marked"> eee
+...
+
+$(".marked", "#active").css("background_color", "red");
+$("#active .marked").css("background_color", "red");
+$('#active').css('color','blue').find('.marked').css( "background-color", "red" );
+```
+find가 속해있는 $('#active')에서 marked를 찾는 것이다.
+
+---
+
+## 노드 객체
+
+주요기능
+Node 객체의 주요한 임무는 아래와 같다.
+
+관계
+엘리먼트는 서로 부모, 자식, 혹은 형제자매 관계로 연결되어 있다. 각각의 Node가 다른 Node와 연결된 정보를 보여주는 API를 통해서 문서를 프로그래밍적으로 탐색할 수 있다.
+
+- Node.childNodes
+- Node.firstChild
+- Node.lastChild
+- Node.nextSibling
+- Node.previousSibling
+- Node.contains()
+- Node.hasChildNodes()
+
+노드의 종류
+Node 객체는 모든 구성요소를 대표하는 객체이기 때문에 각각의 구성요소가 어떤 카테고리에 속하는 것인지를 알려주는 식별자를 제공한다. 
+
+- Node.nodeType
+- Node.nodeName
+
+값
+Node 객체의 값을 제공하는 API
+
+- Node.nodeValue
+- Node.textContent
+
+자식관리
+Node 객체의 자식을 추가하는 방법에 대한 API
+
+- Node.appendChild()
+- Node.removeChild()
