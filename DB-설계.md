@@ -44,8 +44,13 @@
 ```python
 class Book:
  football
- understand with football
- soccer is god
+ understand_with_football
+ soccer_is_god
 
 type = Book();
 ```
+Book 은 개체의 타입, 속성 하나하나를 개체, 그리고 개체들의 집합으로 분류.
+
+2. 속성
+|개체타입 | 속성|
+|도서     | 도서이름, 출판사, 도서단가|
