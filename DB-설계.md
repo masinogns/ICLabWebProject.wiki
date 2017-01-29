@@ -52,6 +52,9 @@ type = Book();
 Book 은 개체의 타입, 속성 하나하나를 개체, 그리고 개체들의 집합으로 분류.
 
 2. 속성
-개체타입  | 속성
- --- | ---
+
+개체타입 | 속성
+--- | ---
 도서 | 도서이름, 출판사, 도서단가
+
+![](https://firebasestorage.googleapis.com/v0/b/testfirebase-85fba.appspot.com/o/book_entity.jpg?alt=media&token=cca3b021-eb67-42e8-a323-1a213adf4896)
