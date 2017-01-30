@@ -757,3 +757,139 @@ Node 객체의 자식을 추가하는 방법에 대한 API
 
 - Node.appendChild()
 - Node.removeChild()
+
+---
+
+## 이벤트
+
+#### 이벤트 정의
+
+이벤트(event)는 어떤 사건을 의미한다. 
+브라우저에서의 사건이란 사용자가 클릭을 했을 '때', 스크롤을 했을 '때', 필드의 내용을 바꾸었을 '때'와 같은 것을 의미한다. 
+
+event target : target은 이벤트가 일어날 객체를 의미한다. 
+event handle : 이벤트가 발생했을 때 동작하는 코드를 의미한다.
+
+버튼을 클릭했을 때 어떤 행위를 한다면, 
+여기서 이벤트 타겟은 <u>버튼</u>이다. type = "button" 
+이벤트 핸들(이벤트 함수)은 클릭했을 때 행위를 말한다. onclick = "alert(window.location)"
+
+```html
+<input type="button" onclick="alert(window.location)" value="alert(window.href)" />
+```
+
+
+#### 이벤트 등록 방법
+
+이벤트 프로그래밍을 하기 위해서는 이벤트의 대상에 이벤트 핸들러를 등록해줘야 한다. 
+
+- 인라인 방식
+인라인 방식은 이벤트를 이벤트 대상의 <u>태그 속성으로 지정</u>하는 것이다. 
+다음은 버튼을 클릭했을 때 Hello world를 경고창으로 출력한다.
+```html
+<input type="button" onclick="alert(window.location)" value="alert(window.href)" />
+```
+
+- 프로퍼티 리스너
+프로퍼티 리스너 방식은 이벤트 대상에 해당하는 <u>객체의 프로퍼티로 이벤트를 등록</u>하는 방식이다. 
+html과 javascript 분리 가능
+하는 방법 : 객체를 찾고 그 객체가 눌렸을 때, 함수를 지정해서 어떤 동작을 하게될지 지정해주는 방식이다.
+이벤트 타깃으로 어떤 버튼에서 이벤트가 발생했는지 알 수 있다.
+```html
+<body>
+    <input type="button" id="target" value="button" />
+<script>
+    var t = document.getElementById('target');
+    t.onclick = function(event){
+        alert('Hello world, '+event.target.value)
+    }
+</script>
+```
+
+- addEventListener() : 이거 강추
+하나의 객체에 여러 개의 이벤트 핸들러를 등록할 수 있다.
+```html
+<input type="button" id="target" value="button" />
+<script>
+    var t = document.getElementById('target');
+// 이벤트 속성이 'click'일 때, function()을 호출하여 실행해라.
+    t.addEventListener('click', function(event){
+        alert('Hello world, '+event.target.value);
+    });
+</script>
+```
+
+```html
+<input type="button" id="target" value="button" />
+<script>
+    var t = document.getElementById('target');
+    t.addEventListener('click', function(event){
+        alert(1);
+    });
+    t.addEventListener('click', function(event){
+        alert(2);
+    });
+</script>
+```
+
+```html
+<input type="button" id="target1" value="button1" />
+<input type="button" id="target2" value="button2" />
+<script>
+    var t1 = document.getElementById('target1');
+    var t2 = document.getElementById('target2');
+    function btn_listener(event){
+        switch(event.target.id){
+            case 'target1':
+                alert(1);
+                break;
+            case 'target2':
+                alert(2);
+                break;
+        }
+    }
+    t1.addEventListener('click', btn_listener);
+    t2.addEventListener('click', btn_listener);
+</script>
+```
+
+#### 이벤트 전파
+
+교통 정리
+html<body<fieldset<input ~~~>>>> 만약 input 버튼의 핸들러만 눌렀을 뿐인데.
+모든 태그에 이벤트가 장착되어 있다면, 교통 정리가 필요할 것이다.
+교통 정리 해주는 것이 '캡처링'과 '버블링'이 있다.
+캡처링은 html 태그 이벤트부터 input 버튼 이벤트까지 가는 것이고
+버블링은 input 버튼부터 이벤트가 일어나 html 이벤트가지 가는 것이다.
+
+```html
+// true일 때, 캡처링이고, false일 때, 버블링으로 이벤트 전파 방식이 적용된다.
+document.getElementById('target').addEventListener('click', handler, true);
+document.getElementById('target').addEventListener('click', handler, false);
+```
+
+#### 이벤트 적용 js vs jQuery
+
+```html
+<input type="button" id="pure" value="pure" />
+<input type="button" id="jquery" value="jQuery" />
+<script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+<script>
+    // 순수하게 구현했을 때
+    var target = document.getElementById('pure');
+    if(target.addEventListener){
+        target.addEventListener('click', function(event){
+            alert('pure');
+        });
+    } else {
+        target.attachEvent('onclick', function(event){
+            alert('pure');
+        });
+    }
+ 
+    // jQuery를 사용했을 때
+    $('#jquery').on('click', function(event){
+        alert('jQuery');
+    })
+</script>
+```
