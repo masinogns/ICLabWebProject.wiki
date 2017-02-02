@@ -152,3 +152,145 @@ var user_pw = prompt("input pw", "");
 login(user_id, user_pw);
 ```
 
+
+---
+---
+
+이벤트
+
+마우스 이벤트
+
+
+버튼을 클릭했을 때, 이벤트 핸들러와 버튼 위에 마우스를 가져다 놓았을 때, 이벤트 핸들러
+<u>메뉴바에 마우스를 갖다놓았을 때 색 변화시키기와 메뉴바와 버튼 눌렀을 때 이벤트 핸들링을 할 수 있다.</u>
+
+```html
+<body>
+
+    <p><button onclick="colorBg();">button1</button></p>
+    <p><button id="btn2">button2</button></p>
+    <p><button onmouseover="colorBg();">button3</button></p>
+    <p><button id="btn4">button4</button></p>
+  </body>
+```
+```javascript
+var color = ["white", "yellow", "aqua", "purple"];
+var i = 0;
+
+function colorBg(){
+  i++;
+
+  if(i>=color.length) i=0;
+
+  var bodyTag = document.getElementsByTagName("body")[0];
+  bodyTag.style.backgroundColor = color[i];
+}
+
+window.onload = function(){
+
+  var btn2 = document.getElementById("btn2");
+  btn2.onclick = function(){colorBg();}
+
+  var btn4 = document.getElementById("btn4");
+  btn4.onmouseover = function(){colorBg();}
+}
+```
+
+한 요소에 같은 이벤트를 중복으로 등록하는 방법 : addEventListener()
+
+<u>어디에 사용될지는 모르겠다.</u>
+
+this 키워드
+<u>메뉴바 버튼에서 사용될 수 있다.</u>
+<u>메뉴바에 마우스를 갖다놓았을 때 색 변화시키기</u>
+
+```html
+  <body>
+
+    <p><button onmouseover="changeColor(this,'over')" onmouseout="changeColor(this, 'out')">zzzzz</button></p>
+  </body>
+```
+```javascript
+function changeColor(obj, state){
+  var currentColor;
+
+  if(state === "over") {
+    currentColor = "blue";
+  }
+  else {
+    currentColor = "black"
+  }
+
+  obj.style.background = currentColor;
+}
+```
+
+<u>회원 가입에서 사용될 수 있다.</u>
+<u>전송 버튼을 클릭 했을 때 정규 패턴에 맞는지 확인해주고 취소를 눌렀을 때 이벤트 핸들링 해준다.</u>
+
+```html
+<body>
+
+    <form action="#" method="post" name="f1"
+    onsubmit="return submit_check(this);" onreset="return reset_check(this);">
+
+    <fieldset>
+      <legend>회원가입</legend>
+      <p>
+        <label for="user_name">이름</label>
+        <input type="text" name="user_name" id="user_name">
+      </p>
+
+      <p>
+        <label for="user_tel">번호</label>
+        <input type="text" name="user_tel" id="user_tele">
+      </p>
+
+      <p>
+        <input type="submit" name="" value="회원가입">
+        <input type="reset" name="" value="가입취소">
+      </p>
+    </fieldset>
+
+
+    </form>
+  </body>
+```
+```javascript
+function submit_check(myForm){
+  var reg1 = /^[가-힣]{2,5}$/;
+  var reg2 = /^(010|016|011)\d{3,4}\d{4}$/;
+
+  var name = myForm.user_name;
+  var tel = myForm.user_tel;
+
+  var result1 = reg1.test(name.value);
+  var result2 = reg2.test(tel.value);
+
+  if(!result1){
+    alert("name is discorrect");
+    name.value = "";
+    name.focus();
+    return false;
+
+  }else if (!result2) {
+    alert("tel is discorrect");
+    tel.value = "";
+    tel.focus();
+    return false;
+  }
+}
+
+function reset_check(myForm){
+  var result = confirm("정말로 회원가입을 취소하겠니");
+
+  if (!result) {
+    return false;
+  }
+}
+```
+
+---
+---
+
+jQuery
