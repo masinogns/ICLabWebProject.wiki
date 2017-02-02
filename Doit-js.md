@@ -293,4 +293,37 @@ function reset_check(myForm){
 ---
 ---
 
-jQuery
+## jQuery
+
+#### Jquery로 제어 대상 찾기
+
+jQuery의 기본 문법은 단순하고 강력하다.
+
+$('li').css('color', 'red');
+
+- $ : jQuery function
+- $('#') : #에 Css 선택자가 들어온다. 조회하려고 하는 엘리먼트들을 선택할 수 있는 선택자
+- $('#'). : .은 jQuery function에서 리턴된 결과가 jQuery 객체이다.
+- $('#').css : jQuery 객체에 css method를 실행하는 결과가 나온다.
+jQuery와 DOM의 차이점을 보여주는 소스코드. 실행해보길 바람. 출처 : 생활코딩
+
+DOM이 jQuery에서의 변함
+
+- li 태그 --> $('li') : 태그명
+- class 선택자 --> $('.active') : 클래스명
+- id 선택자 --> $('#active') : id명
+
+#### jQuery 객체
+
+jQuery 객체는 jQuery 함수를 리턴한 결과 값을 이용해서 선택한 엘리먼트들에 대해서 처리할 작업을 프로퍼티로 가지고 있는 객체다. 
+예를 들어 설명하자면, var li = $('li');
+
+- var li 이 부분에 jQuery 함수가 리턴한 객체가 담긴다.
+- $('#') 이 모양이 jQuery 함수이다.
+
+객체 편집 메서드
+<u> 글을 편집하거나 할 때 객체 편집 메서드를 사용할 수 있을 것 같다.</u>
+- append() / appendTo()
+- prepend() / prependTo()
+- empty() / remove() 
+
